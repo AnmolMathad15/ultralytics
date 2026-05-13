@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Play, Square, Mic, MicOff, ArrowLeft, Activity, Cpu, Camera, Wifi, WifiOff } from 'lucide-react'
 import { useWebcam } from '../hooks/useWebcam'
 import { useDetection } from '../hooks/useDetection'
-import { setVoice } from '../utils/api'
+import { useVoice } from '../hooks/useVoice'
 import DetectionCard from '../components/DetectionCard'
 import GlassCard from '../components/GlassCard'
 import Waveform from '../animations/Waveform'
@@ -37,6 +37,7 @@ export default function Dashboard() {
   const webcam = useWebcam(videoRef)
   const { detections, fps, isRunning, isLoading, error, backendOnline, inferenceMs, start, stop } =
     useDetection(webcam.captureFrame, webcam.isActive)
+  const voice = useVoice(voiceEnabled)
 
   const handleToggle = useCallback(async () => {
     if (isRunning) {
@@ -56,10 +57,10 @@ export default function Dashboard() {
     }
   }, [isRunning, stop, start, webcam, addLog])
 
-  const toggleVoice = async () => {
+  const toggleVoice = () => {
     const next = !voiceEnabled
     setVoiceEnabled(next)
-    try { await setVoice(next) } catch {}
+    if (!next) voice.cancel()
     addLog(`Voice feedback ${next ? 'enabled' : 'disabled'}.`)
   }
 
@@ -79,9 +80,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (detections.length > 0) {
-      detections.slice(0, 3).forEach((d) =>
+      detections.slice(0, 3).forEach((d) => {
         addLog(`Detected: ${d.label} (${d.confidence}%) — ${inferenceMs}ms`)
-      )
+        voice.announce(d.label)
+      })
     }
   }, [detections.length, inferenceMs])
 
