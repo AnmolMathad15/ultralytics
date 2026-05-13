@@ -45,11 +45,13 @@ export default function Dashboard() {
       addLog('Detection stopped.')
     } else {
       addLog('Starting camera...')
-      await webcam.start()
-      if (!webcam.error) {
+      try {
+        await webcam.start()
         addLog('Camera connected.')
         start()
         addLog('Detection running.')
+      } catch {
+        addLog('⚠ Failed to start camera.')
       }
     }
   }, [isRunning, stop, start, webcam, addLog])

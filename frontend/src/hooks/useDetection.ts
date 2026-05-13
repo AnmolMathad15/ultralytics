@@ -26,9 +26,15 @@ export function useDetection(
   })
 
   const runningRef = useRef(false)
+  const webcamActiveRef = useRef(webcamActive)
   const frameCountRef = useRef(0)
   const fpsTimerRef = useRef(Date.now())
   const mountedRef = useRef(true)
+  const fpsRef = useRef(0)
+
+  useEffect(() => {
+    webcamActiveRef.current = webcamActive
+  }, [webcamActive])
 
   const checkBackend = useCallback(async () => {
     try {
@@ -59,7 +65,12 @@ export function useDetection(
   }, [])
 
   const inferenceLoop = useCallback(async () => {
-    while (runningRef.current && webcamActive) {
+    while (runningRef.current) {
+      if (!webcamActiveRef.current) {
+        await sleep(100)
+        continue
+      }
+
       const t0 = performance.now()
       try {
         const blob = await captureFrame()
@@ -71,9 +82,8 @@ export function useDetection(
         frameCountRef.current++
         const now = Date.now()
         const elapsed = (now - fpsTimerRef.current) / 1000
-        let fps = state.fps
         if (elapsed >= 1) {
-          fps = Math.round(frameCountRef.current / elapsed)
+          fpsRef.current = Math.round(frameCountRef.current / elapsed)
           frameCountRef.current = 0
           fpsTimerRef.current = now
         }
@@ -82,7 +92,7 @@ export function useDetection(
           setState((prev) => ({
             ...prev,
             detections: result.detections ?? [],
-            fps,
+            fps: fpsRef.current,
             inferenceMs: ms,
           }))
         }
@@ -90,7 +100,7 @@ export function useDetection(
         await sleep(500)
       }
     }
-  }, [captureFrame, webcamActive, state.fps])
+  }, [captureFrame])
 
   const start = useCallback(async () => {
     if (runningRef.current) return
