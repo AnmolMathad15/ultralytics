@@ -1,0 +1,239 @@
+You are a world-class futuristic UI/UX designer and frontend engineer.
+
+Redesign and improve the homepage UI of my AI project called “NeuroVision AI”.
+
+IMPORTANT:
+Do NOT create a generic landing page.
+Create a premium futuristic AI product homepage inspired by:
+- Tesla
+- Apple
+- OpenAI
+- Cyberpunk AI interfaces
+- Neural network aesthetics
+- Sci-fi surveillance systems
+
+==================================================
+MAIN DESIGN GOAL
+==================================================
+
+The homepage should feel like:
+“An advanced AI vision system from the future.”
+
+The current UI feels empty and unbalanced.
+Improve:
+- spacing
+- alignment
+- typography
+- visual hierarchy
+- animations
+- layout
+- responsiveness
+- glow effects
+- depth
+- aesthetics
+
+==================================================
+CENTER HERO SECTION
+==================================================
+
+At the exact center of the homepage:
+
+1. Display my circular AI eye logo prominently
+2. Add glowing neural energy animation behind it
+3. Add animated pulsing rings around the logo
+4. Add subtle floating particles
+
+Below logo:
+Display app name:
+
+“NeuroVision AI”
+
+Typography requirements:
+- bold futuristic font
+- premium tech feel
+- cinematic glow
+- strong visual impact
+- “AI” in glowing neon cyan
+- smooth entrance animation
+
+==================================================
+TAGLINE
+==================================================
+
+Below the title add a powerful emotional tagline:
+
+“AI Eyes That Understand the World.”
+
+Subtext:
+“Real-time intelligent object detection with neural awareness, adaptive vision, and instant contextual feedback.”
+
+Typography:
+- elegant
+- readable
+- premium
+- modern AI aesthetic
+
+==================================================
+BACKGROUND
+==================================================
+
+Create a deep futuristic neural-network background:
+- animated neural connections
+- glowing blue particles
+- subtle grid
+- digital energy waves
+- depth blur effects
+- cinematic dark gradients
+
+Primary colors:
+- black
+- deep navy
+- neon cyan
+- electric blue
+
+Avoid:
+- clutter
+- cheap gradients
+- random elements
+
+==================================================
+NAVBAR
+==================================================
+
+Modern glassmorphism navbar:
+- semi-transparent
+- blur effect
+- thin glowing border
+- floating appearance
+
+Navbar items:
+- Home
+- Features
+- AI Modules
+- Accessibility
+- About
+
+Right side:
+A glowing “Live Detection” button.
+
+==================================================
+BUTTONS
+==================================================
+
+Primary CTA:
+“Start Live Detection”
+
+Secondary CTA:
+“Explore AI Features”
+
+Buttons should have:
+- hover glow
+- smooth animations
+- neon border effects
+- futuristic icons
+- depth shadows
+
+==================================================
+ANIMATIONS
+==================================================
+
+Implement:
+- smooth fade-ins
+- floating motion
+- neural pulse animation
+- mouse reactive glow
+- animated particles
+- subtle parallax
+- smooth transitions
+
+Avoid:
+- excessive motion
+- laggy effects
+
+==================================================
+FEATURE SECTION
+==================================================
+
+Below hero section create futuristic feature cards:
+
+Features:
+- Real-Time Detection
+- Voice Assistance
+- Smart AI Alerts
+- Context Awareness
+- Accessibility Support
+- Neural Tracking
+
+Cards style:
+- glassmorphism
+- glowing borders
+- animated hover effects
+- neon icons
+- premium spacing
+
+==================================================
+LIVE AI FEEL
+==================================================
+
+Add subtle real-time AI elements:
+- blinking indicators
+- rotating neural ring
+- scanning line effect
+- tiny data particles
+- AI activity pulse
+
+==================================================
+TYPOGRAPHY
+==================================================
+
+Use premium futuristic fonts similar to:
+- Orbitron
+- Exo
+- Rajdhani
+- Space Grotesk
+
+Make typography:
+- clean
+- cinematic
+- premium
+- highly readable
+
+==================================================
+RESPONSIVENESS
+==================================================
+
+Fully responsive for:
+- desktop
+- tablet
+- mobile
+
+Maintain premium appearance on all devices.
+
+==================================================
+TECH STACK
+==================================================
+
+Frontend:
+- React
+- Tailwind CSS
+- Framer Motion
+
+Use:
+- reusable components
+- clean modular architecture
+- production-quality code
+
+==================================================
+FINAL RESULT
+==================================================
+
+The homepage should feel like:
+- futuristic
+- intelligent
+- premium
+- cinematic
+- emotionally powerful
+- AI-driven
+- visually unforgettable
+
+It should look like a real startup product worth millions, not a student project.

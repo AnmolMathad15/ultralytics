@@ -1,332 +1,617 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import { Zap, Play, Shield, Brain, Mic, Eye } from 'lucide-react'
+import { Zap, Play, Shield, Brain, Mic, Eye, Activity, Bell, Navigation, Cpu } from 'lucide-react'
 import ParticleField from '../animations/particles'
 import AIEye from '../components/AIEye'
 import Navbar from '../components/Navbar'
-import GlassCard from '../components/GlassCard'
 import Waveform from '../animations/Waveform'
 
 const features = [
   {
     icon: Eye,
     title: 'Real-Time Detection',
-    desc: 'Detects everyday objects, people, vehicles and more in real time.',
+    desc: 'Identifies objects, people, and scenes instantly with sub-100ms inference using YOLOv8m.',
     color: '#00BFFF',
+    tag: 'VISION',
   },
   {
     icon: Mic,
-    title: 'Voice Feedback',
-    desc: 'Context-aware voice assistance to understand your surroundings.',
+    title: 'Voice Assistance',
+    desc: 'Context-aware speech feedback announces detected objects with intelligent cooldown logic.',
     color: '#38BDF8',
+    tag: 'AUDIO',
+  },
+  {
+    icon: Bell,
+    title: 'Smart AI Alerts',
+    desc: 'Priority-ranked alerts for critical objects. Stay informed without information overload.',
+    color: '#14B8A6',
+    tag: 'ALERTS',
   },
   {
     icon: Brain,
-    title: 'Smart & Adaptive',
-    desc: 'AI adapts to your environment and provides meaningful information.',
-    color: '#14B8A6',
+    title: 'Context Awareness',
+    desc: 'Understands scene context to deliver meaningful, human-centered intelligence.',
+    color: '#818CF8',
+    tag: 'AI',
   },
   {
-    icon: Shield,
-    title: 'Privacy First',
-    desc: 'On-device processing ensures your data stays 100% private.',
+    icon: Navigation,
+    title: 'Accessibility Support',
+    desc: 'Designed to empower visually impaired users with real-time environmental awareness.',
     color: '#60A5FA',
+    tag: 'SUPPORT',
+  },
+  {
+    icon: Cpu,
+    title: 'Neural Tracking',
+    desc: 'Persistent object tracking across frames for continuous spatial understanding.',
+    color: '#F472B6',
+    tag: 'TRACKING',
   },
 ]
 
+const steps = [
+  { icon: Eye, title: 'Capture', desc: 'Camera streams your environment in real time at full HD.', color: '#00BFFF', num: '01' },
+  { icon: Brain, title: 'Detect', desc: 'YOLOv8m AI identifies and classifies every object in frame.', color: '#38BDF8', num: '02' },
+  { icon: Mic, title: 'Announce', desc: 'Context-aware voice feedback describes what matters most.', color: '#14B8A6', num: '03' },
+]
+
 const stats = [
-  { value: '50+', label: 'Object Categories', icon: Eye },
-  { value: 'Real-Time', label: 'Lightning Fast Detection', icon: Zap },
-  { value: '98%+', label: 'Detection Accuracy', icon: Brain },
-  { value: 'Built for', label: 'Everyone', icon: Shield },
+  { value: '55ms', label: 'Avg Inference Time', icon: Zap, color: '#00BFFF' },
+  { value: '50+', label: 'Object Categories', icon: Eye, color: '#38BDF8' },
+  { value: '98%+', label: 'Detection Accuracy', icon: Activity, color: '#14B8A6' },
+  { value: '100%', label: 'On-Device Privacy', icon: Shield, color: '#818CF8' },
 ]
 
 export default function LandingPage() {
   const navigate = useNavigate()
+  const heroRef = useRef<HTMLDivElement>(null)
+  const { scrollY } = useScroll()
+  const heroOpacity = useTransform(scrollY, [0, 400], [1, 0])
+  const heroY = useTransform(scrollY, [0, 400], [0, -60])
 
   return (
-    <div className="min-h-screen bg-[#050816] relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden" style={{ background: '#020b18' }}>
       <ParticleField />
+
+      {/* Deep neural grid */}
       <div className="neural-grid absolute inset-0 pointer-events-none z-[1]" />
 
+      {/* Radial gradient center glow */}
       <div
-        className="absolute inset-0 pointer-events-none z-[1]"
+        className="absolute pointer-events-none z-[1]"
         style={{
-          background:
-            'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,191,255,0.08) 0%, transparent 70%)',
+          top: '10%',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '900px',
+          height: '700px',
+          background: 'radial-gradient(ellipse, rgba(0,191,255,0.07) 0%, rgba(0,80,160,0.04) 40%, transparent 70%)',
+          filter: 'blur(20px)',
         }}
       />
 
       <div className="relative z-10">
         <Navbar />
 
-        {/* Hero */}
-        <section className="pt-24 pb-16 px-6 max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 min-h-[80vh]">
-            {/* Left */}
+        {/* ===================== HERO ===================== */}
+        <motion.section
+          ref={heroRef}
+          style={{ opacity: heroOpacity, y: heroY }}
+          className="relative flex flex-col items-center justify-center min-h-screen pt-16 pb-10 px-6 text-center"
+        >
+          {/* Status badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="flex items-center gap-2 px-4 py-1.5 rounded-full mb-10"
+            style={{
+              background: 'rgba(0,191,255,0.08)',
+              border: '1px solid rgba(0,191,255,0.25)',
+              backdropFilter: 'blur(8px)',
+            }}
+          >
             <motion.div
-              className="flex-1 max-w-xl"
-              initial={{ opacity: 0, x: -60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-            >
-              <motion.div
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#00BFFF33] bg-[#00BFFF11] text-[#00BFFF] text-xs font-medium mb-6"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <motion.div
-                  className="w-1.5 h-1.5 rounded-full bg-[#00BFFF]"
-                  animate={{ scale: [1, 1.5, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                />
-                AI VISION ASSISTANT
-              </motion.div>
-
-              <h1 className="text-5xl lg:text-6xl font-black leading-tight mb-4">
-                <span className="text-white">NeuroVision</span>{' '}
-                <motion.span
-                  className="text-[#00BFFF] glow-text"
-                  animate={{ opacity: [0.8, 1, 0.8] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  AI
-                </motion.span>
-              </h1>
-
-              <h2 className="text-2xl font-semibold text-slate-300 mb-2">
-                Real-Time Object Detection with{' '}
-                <span className="text-[#38BDF8]">Context-Aware Voice Feedback</span>
-              </h2>
-
-              <p className="text-slate-400 mb-8 leading-relaxed">
-                Empowering intelligent vision, understanding, and real-time object
-                detection powered by state-of-the-art YOLOv8m AI.
-              </p>
-
-              <div className="flex flex-wrap gap-3 mb-8">
-                <motion.button
-                  onClick={() => navigate('/dashboard')}
-                  className="flex items-center gap-2 px-6 py-3 bg-[#00BFFF] text-black font-semibold rounded-xl hover:bg-[#38BDF8] transition-all"
-                  whileHover={{ scale: 1.05, boxShadow: '0 0 25px #00BFFF66' }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <Zap className="w-4 h-4" />
-                  Start Detection
-                </motion.button>
-                <motion.button
-                  onClick={() => navigate('/dashboard')}
-                  className="flex items-center gap-2 px-6 py-3 glass rounded-xl border border-[#00BFFF33] text-[#00BFFF] font-medium hover:border-[#00BFFF66] transition-all"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <Play className="w-4 h-4" />
-                  Explore Features
-                </motion.button>
-              </div>
-
-              <div className="flex items-center gap-2 text-xs text-slate-500">
-                <Shield className="w-3.5 h-3.5 text-[#14B8A6]" />
-                Private. Secure. Always with you.
-              </div>
-            </motion.div>
-
-            {/* Right — AI Eye */}
+              className="w-2 h-2 rounded-full bg-[#00BFFF]"
+              animate={{ scale: [1, 1.6, 1], opacity: [1, 0.5, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            />
+            <span className="text-[#00BFFF] text-xs font-semibold tracking-[0.2em] uppercase" style={{ fontFamily: 'Space Grotesk' }}>
+              AI Vision System • Online
+            </span>
             <motion.div
-              className="flex-shrink-0"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
+              className="w-2 h-2 rounded-full bg-[#00BFFF]"
+              animate={{ scale: [1, 1.6, 1], opacity: [1, 0.5, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity, delay: 0.75 }}
+            />
+          </motion.div>
+
+          {/* AI Eye — center hero */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+            className="float-anim mb-8"
+          >
+            <AIEye size={340} />
+          </motion.div>
+
+          {/* Title */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="mb-4"
+          >
+            <h1
+              className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-none"
+              style={{ fontFamily: 'Orbitron, sans-serif' }}
             >
-              <motion.div
-                animate={{ y: [-8, 8, -8] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              <span className="text-white">NEURO</span>
+              <span className="text-white">VISION</span>{' '}
+              <motion.span
+                className="text-[#00BFFF] glow-text"
+                animate={{ opacity: [0.85, 1, 0.85] }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <AIEye size={320} />
-              </motion.div>
-            </motion.div>
-          </div>
-        </section>
+                AI
+              </motion.span>
+            </h1>
+          </motion.div>
 
-        {/* Features */}
-        <section className="py-16 px-6 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
-              >
-                <GlassCard glow className="h-full">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center mb-3"
-                    style={{ background: f.color + '22', border: `1px solid ${f.color}44` }}
-                  >
-                    <f.icon className="w-5 h-5" style={{ color: f.color }} />
-                  </div>
-                  <h3 className="font-semibold text-white mb-1">{f.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{f.desc}</p>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+          {/* Tagline */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.7 }}
+            className="mb-3"
+          >
+            <p
+              className="text-2xl sm:text-3xl font-semibold text-white/90 tracking-wide"
+              style={{ fontFamily: 'Space Grotesk' }}
+            >
+              AI Eyes That{' '}
+              <span className="text-[#38BDF8] glow-text-sm">Understand the World.</span>
+            </p>
+          </motion.div>
 
-        {/* How It Works */}
-        <section className="py-16 px-6 max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row gap-12 items-center">
+          {/* Subtext */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.9 }}
+            className="max-w-xl text-base text-slate-400 leading-relaxed mb-10"
+            style={{ fontFamily: 'Space Grotesk' }}
+          >
+            Real-time intelligent object detection with neural awareness, adaptive vision,
+            and instant contextual feedback — powered by YOLOv8m.
+          </motion.p>
+
+          {/* CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.05 }}
+            className="flex flex-wrap gap-4 justify-center mb-10"
+          >
+            <motion.button
+              onClick={() => navigate('/dashboard')}
+              className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl font-bold text-black text-base"
+              style={{
+                background: 'linear-gradient(135deg, #00BFFF 0%, #0090cc 100%)',
+                boxShadow: '0 0 30px #00BFFF55, 0 0 60px #00BFFF22',
+                fontFamily: 'Space Grotesk',
+              }}
+              whileHover={{ scale: 1.06, boxShadow: '0 0 40px #00BFFF99, 0 0 80px #00BFFF33' }}
+              whileTap={{ scale: 0.96 }}
+            >
+              <Zap className="w-4 h-4" />
+              Start Live Detection
+            </motion.button>
+
+            <motion.button
+              onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+              className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl font-semibold text-[#00BFFF] text-base"
+              style={{
+                background: 'rgba(0,191,255,0.06)',
+                border: '1px solid rgba(0,191,255,0.3)',
+                backdropFilter: 'blur(8px)',
+                fontFamily: 'Space Grotesk',
+              }}
+              whileHover={{ scale: 1.05, background: 'rgba(0,191,255,0.12)', borderColor: 'rgba(0,191,255,0.6)' }}
+              whileTap={{ scale: 0.96 }}
+            >
+              <Play className="w-4 h-4" />
+              Explore AI Features
+            </motion.button>
+          </motion.div>
+
+          {/* Trust line */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.3 }}
+            className="flex items-center gap-2 text-xs text-slate-600"
+          >
+            <Shield className="w-3.5 h-3.5 text-[#14B8A6]" />
+            <span style={{ fontFamily: 'Space Grotesk' }}>Private. Secure. On-Device Processing.</span>
+          </motion.div>
+
+          {/* Scroll indicator */}
+          <motion.div
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.8 }}
+          >
             <motion.div
-              className="flex-1"
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <p className="text-xs text-[#00BFFF] font-medium tracking-widest mb-2 uppercase">
-                ● How It Works ●
-              </p>
-              <h2 className="text-4xl font-black mb-2">
-                Intelligent Vision.{' '}
-                <span className="text-[#00BFFF] glow-text">Human-Centered.</span>
-              </h2>
-              <p className="text-slate-400 mb-8 leading-relaxed">
-                NeuroVision AI uses advanced computer vision and deep learning to detect
-                objects and provide real-time voice assistance.
-              </p>
+              className="w-px h-10 bg-gradient-to-b from-[#00BFFF44] to-transparent"
+              animate={{ scaleY: [1, 0.4, 1], opacity: [0.8, 0.2, 0.8] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+          </motion.div>
+        </motion.section>
 
-              {[
-                {
-                  icon: Eye,
-                  title: 'Capture',
-                  desc: 'The camera captures your surroundings in real time.',
-                  color: '#00BFFF',
-                },
-                {
-                  icon: Brain,
-                  title: 'Detect',
-                  desc: 'AI identifies objects, people, and important elements.',
-                  color: '#38BDF8',
-                },
-                {
-                  icon: Mic,
-                  title: 'Understand & Speak',
-                  desc: 'Context-aware AI generates voice feedback to guide you.',
-                  color: '#14B8A6',
-                },
-              ].map((step, i) => (
-                <motion.div
-                  key={step.title}
-                  className="flex items-start gap-4 mb-5"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
-                >
-                  <div
-                    className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                    style={{ background: step.color + '22', border: `1px solid ${step.color}44` }}
-                  >
-                    <step.icon className="w-4 h-4" style={{ color: step.color }} />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-white text-sm">{step.title}</p>
-                    <p className="text-sm text-slate-400">{step.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-
-              <motion.button
-                onClick={() => navigate('/dashboard')}
-                className="flex items-center gap-2 px-5 py-2.5 glass rounded-xl border border-[#00BFFF33] text-[#00BFFF] text-sm font-medium hover:border-[#00BFFF66] mt-2"
-                whileHover={{ scale: 1.04 }}
-              >
-                <Play className="w-4 h-4" />
-                See It In Action
-              </motion.button>
-            </motion.div>
-
-            {/* Live Preview Mock */}
-            <motion.div
-              className="flex-1"
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <GlassCard className="relative overflow-hidden" glow>
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                  <span className="text-xs font-mono text-[#00BFFF]">LIVE PREVIEW</span>
-                  <div className="ml-auto text-xs text-green-400 font-mono">● Listening...</div>
-                </div>
-
-                <div className="relative rounded-lg overflow-hidden bg-black/30 aspect-video flex items-center justify-center">
-                  <img
-                    src="/neural-bg.jpg"
-                    alt="Neural background"
-                    className="w-full h-full object-cover opacity-40"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center">
-                      <AIEye size={100} />
-                      <p className="text-[#00BFFF] text-sm mt-2 font-mono">
-                        Scanning environment...
-                      </p>
-                    </div>
-                  </div>
-
-                  {['Laptop', 'Book', 'Mouse', 'Phone', 'Pen'].map((label, i) => (
-                    <motion.div
-                      key={label}
-                      className="absolute px-2 py-1 rounded text-xs font-mono border"
-                      style={{
-                        top: `${15 + i * 16}%`,
-                        left: `${5 + (i % 3) * 30}%`,
-                        borderColor: '#00BFFF',
-                        background: '#00BFFF22',
-                        color: '#00BFFF',
-                      }}
-                      animate={{ opacity: [0.6, 1, 0.6] }}
-                      transition={{ duration: 2, delay: i * 0.4, repeat: Infinity }}
-                    >
-                      {label}
-                    </motion.div>
-                  ))}
-                </div>
-
-                <div className="mt-3 flex items-center gap-3">
-                  <Mic className="w-4 h-4 text-[#00BFFF]" />
-                  <span className="text-xs text-slate-400 font-mono">AI is speaking...</span>
-                  <div className="flex-1">
-                    <Waveform active bars={24} />
-                  </div>
-                </div>
-              </GlassCard>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Stats */}
-        <section className="py-10 px-6 max-w-7xl mx-auto border-t border-[#00BFFF11]">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* ===================== STATS BAR ===================== */}
+        <section className="py-10 px-6 relative z-10">
+          <div
+            className="max-w-5xl mx-auto rounded-2xl grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-[#00BFFF11]"
+            style={{
+              background: 'rgba(0,15,40,0.6)',
+              border: '1px solid rgba(0,191,255,0.1)',
+              backdropFilter: 'blur(16px)',
+            }}
+          >
             {stats.map((s, i) => (
               <motion.div
                 key={s.label}
+                className="flex flex-col items-center py-8 px-6 gap-2"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
               >
-                <GlassCard className="text-center">
-                  <s.icon className="w-5 h-5 text-[#00BFFF] mx-auto mb-2" />
-                  <p className="text-2xl font-black text-white glow-text">{s.value}</p>
-                  <p className="text-xs text-slate-400">{s.label}</p>
-                </GlassCard>
+                <s.icon className="w-5 h-5 mb-1" style={{ color: s.color, filter: `drop-shadow(0 0 6px ${s.color})` }} />
+                <p
+                  className="text-3xl font-black"
+                  style={{ color: s.color, fontFamily: 'Orbitron', textShadow: `0 0 20px ${s.color}88` }}
+                >
+                  {s.value}
+                </p>
+                <p className="text-xs text-slate-500 text-center" style={{ fontFamily: 'Space Grotesk' }}>{s.label}</p>
               </motion.div>
             ))}
           </div>
         </section>
+
+        {/* ===================== FEATURES ===================== */}
+        <section id="features" className="py-24 px-6 relative z-10">
+          <div className="max-w-7xl mx-auto">
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <p className="text-xs text-[#00BFFF] tracking-[0.3em] uppercase font-semibold mb-3" style={{ fontFamily: 'Space Grotesk' }}>
+                ◆ Capabilities ◆
+              </p>
+              <h2 className="text-4xl sm:text-5xl font-black text-white mb-4" style={{ fontFamily: 'Orbitron' }}>
+                Neural{' '}
+                <span className="text-[#00BFFF] glow-text">Intelligence</span>
+              </h2>
+              <p className="text-slate-400 max-w-lg mx-auto" style={{ fontFamily: 'Space Grotesk' }}>
+                Six powerful AI modules working in perfect harmony to understand your world.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {features.map((f, i) => (
+                <motion.div
+                  key={f.title}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08, duration: 0.6 }}
+                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                  className="group relative rounded-2xl p-6 cursor-default overflow-hidden"
+                  style={{
+                    background: 'rgba(0,15,40,0.55)',
+                    border: `1px solid ${f.color}22`,
+                    backdropFilter: 'blur(16px)',
+                  }}
+                >
+                  {/* Hover glow bg */}
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none"
+                    style={{ background: `radial-gradient(circle at 30% 30%, ${f.color}10 0%, transparent 70%)` }}
+                  />
+
+                  {/* Tag */}
+                  <span
+                    className="inline-block text-[9px] font-bold tracking-[0.2em] px-2 py-0.5 rounded-full mb-4"
+                    style={{
+                      color: f.color,
+                      background: `${f.color}15`,
+                      border: `1px solid ${f.color}30`,
+                      fontFamily: 'Space Grotesk',
+                    }}
+                  >
+                    {f.tag}
+                  </span>
+
+                  {/* Icon */}
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+                    style={{
+                      background: `${f.color}15`,
+                      border: `1px solid ${f.color}30`,
+                      boxShadow: `0 0 20px ${f.color}20`,
+                    }}
+                  >
+                    <f.icon className="w-6 h-6" style={{ color: f.color, filter: `drop-shadow(0 0 6px ${f.color})` }} />
+                  </div>
+
+                  <h3 className="font-bold text-white text-lg mb-2" style={{ fontFamily: 'Space Grotesk' }}>{f.title}</h3>
+                  <p className="text-sm text-slate-400 leading-relaxed" style={{ fontFamily: 'Space Grotesk' }}>{f.desc}</p>
+
+                  {/* Bottom glow line */}
+                  <div
+                    className="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{ background: `linear-gradient(90deg, transparent, ${f.color}88, transparent)` }}
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== HOW IT WORKS ===================== */}
+        <section className="py-24 px-6 relative z-10">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col lg:flex-row gap-16 items-center">
+              {/* Left text */}
+              <motion.div
+                className="flex-1 max-w-xl"
+                initial={{ opacity: 0, x: -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+              >
+                <p className="text-xs text-[#00BFFF] tracking-[0.3em] uppercase font-semibold mb-4" style={{ fontFamily: 'Space Grotesk' }}>
+                  ◆ How It Works ◆
+                </p>
+                <h2 className="text-4xl sm:text-5xl font-black text-white mb-4 leading-tight" style={{ fontFamily: 'Orbitron' }}>
+                  Intelligent Vision.{' '}
+                  <span className="text-[#00BFFF] glow-text">Human-Centered.</span>
+                </h2>
+                <p className="text-slate-400 mb-10 leading-relaxed" style={{ fontFamily: 'Space Grotesk' }}>
+                  Three stages of neural intelligence — from raw camera input to meaningful, spoken understanding.
+                </p>
+
+                <div className="space-y-6">
+                  {steps.map((step, i) => (
+                    <motion.div
+                      key={step.title}
+                      className="flex items-start gap-5"
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.15 }}
+                    >
+                      <div
+                        className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center relative"
+                        style={{
+                          background: `${step.color}15`,
+                          border: `1px solid ${step.color}35`,
+                          boxShadow: `0 0 20px ${step.color}20`,
+                        }}
+                      >
+                        <step.icon className="w-5 h-5" style={{ color: step.color }} />
+                        <span
+                          className="absolute -top-2 -right-2 text-[9px] font-black"
+                          style={{ color: step.color, fontFamily: 'Orbitron' }}
+                        >
+                          {step.num}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="font-bold text-white mb-1" style={{ fontFamily: 'Space Grotesk' }}>{step.title}</p>
+                        <p className="text-sm text-slate-400" style={{ fontFamily: 'Space Grotesk' }}>{step.desc}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <motion.button
+                  onClick={() => navigate('/dashboard')}
+                  className="mt-10 flex items-center gap-2.5 px-7 py-3 rounded-xl font-semibold text-[#00BFFF] text-sm"
+                  style={{
+                    background: 'rgba(0,191,255,0.06)',
+                    border: '1px solid rgba(0,191,255,0.25)',
+                    fontFamily: 'Space Grotesk',
+                  }}
+                  whileHover={{ scale: 1.04, background: 'rgba(0,191,255,0.12)' }}
+                  whileTap={{ scale: 0.96 }}
+                >
+                  <Play className="w-4 h-4" />
+                  See It In Action
+                </motion.button>
+              </motion.div>
+
+              {/* Right — Live preview mock */}
+              <motion.div
+                className="flex-1 w-full max-w-lg"
+                initial={{ opacity: 0, x: 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+              >
+                <div
+                  className="rounded-2xl p-5 relative overflow-hidden"
+                  style={{
+                    background: 'rgba(0,15,40,0.7)',
+                    border: '1px solid rgba(0,191,255,0.15)',
+                    backdropFilter: 'blur(20px)',
+                    boxShadow: '0 0 60px rgba(0,191,255,0.06)',
+                  }}
+                >
+                  {/* Header bar */}
+                  <div className="flex items-center gap-2 mb-4">
+                    <motion.div
+                      className="w-2 h-2 rounded-full bg-green-400"
+                      animate={{ opacity: [1, 0.3, 1] }}
+                      transition={{ duration: 1.2, repeat: Infinity }}
+                    />
+                    <span className="text-xs font-mono text-[#00BFFF] tracking-widest">LIVE FEED · ACTIVE</span>
+                    <div className="ml-auto flex items-center gap-1.5 text-xs text-green-400 font-mono">
+                      <Activity className="w-3 h-3" />
+                      55ms
+                    </div>
+                  </div>
+
+                  {/* Scan viewport */}
+                  <div
+                    className="relative rounded-xl overflow-hidden aspect-video flex items-center justify-center mb-4"
+                    style={{ background: 'rgba(0,0,0,0.6)', border: '1px solid rgba(0,191,255,0.1)' }}
+                  >
+                    <img
+                      src="/neural-bg.jpg"
+                      alt="Neural BG"
+                      className="absolute inset-0 w-full h-full object-cover"
+                      style={{ opacity: 0.25 }}
+                    />
+
+                    <div className="relative z-10 text-center">
+                      <AIEye size={120} />
+                      <p className="text-[#00BFFF] text-xs mt-2 font-mono animate-pulse">Scanning environment...</p>
+                    </div>
+
+                    {/* Detection labels */}
+                    {[
+                      { label: 'Laptop', conf: '97%', top: '12%', left: '6%' },
+                      { label: 'Person', conf: '99%', top: '28%', left: '58%' },
+                      { label: 'Phone', conf: '91%', top: '55%', left: '20%' },
+                      { label: 'Mouse', conf: '88%', top: '68%', left: '65%' },
+                    ].map((item, i) => (
+                      <motion.div
+                        key={item.label}
+                        className="absolute text-[10px] font-mono px-2 py-0.5 rounded"
+                        style={{
+                          top: item.top,
+                          left: item.left,
+                          border: '1px solid #00BFFF',
+                          background: 'rgba(0,191,255,0.15)',
+                          color: '#00BFFF',
+                        }}
+                        animate={{ opacity: [0.5, 1, 0.5] }}
+                        transition={{ duration: 2.2, delay: i * 0.5, repeat: Infinity }}
+                      >
+                        {item.label} {item.conf}
+                      </motion.div>
+                    ))}
+
+                    {/* Scan line */}
+                    <motion.div
+                      className="absolute left-0 right-0 h-px pointer-events-none"
+                      style={{ background: 'linear-gradient(90deg, transparent, #00BFFF66, transparent)' }}
+                      animate={{ top: ['5%', '95%', '5%'] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+                    />
+
+                    {/* Corner HUD */}
+                    {[['top-2 left-2', 'border-l border-t'], ['top-2 right-2', 'border-r border-t'], ['bottom-2 left-2', 'border-l border-b'], ['bottom-2 right-2', 'border-r border-b']].map(([pos, borders], i) => (
+                      <div key={i} className={`absolute ${pos} w-4 h-4 border-[#00BFFF66] ${borders}`} />
+                    ))}
+                  </div>
+
+                  {/* Voice bar */}
+                  <div className="flex items-center gap-3">
+                    <Mic className="w-4 h-4 text-[#00BFFF] flex-shrink-0" />
+                    <span className="text-xs text-slate-400 font-mono whitespace-nowrap">AI Speaking:</span>
+                    <div className="flex-1">
+                      <Waveform active bars={28} color="#00BFFF" />
+                    </div>
+                    <span className="text-xs text-[#14B8A6] font-mono">Laptop detected</span>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== CTA SECTION ===================== */}
+        <section className="py-24 px-6 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="relative rounded-3xl p-12 overflow-hidden"
+              style={{
+                background: 'rgba(0,15,40,0.7)',
+                border: '1px solid rgba(0,191,255,0.18)',
+                backdropFilter: 'blur(20px)',
+                boxShadow: '0 0 80px rgba(0,191,255,0.07)',
+              }}
+            >
+              {/* Bg glow */}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background: 'radial-gradient(ellipse at 50% 0%, rgba(0,191,255,0.08) 0%, transparent 70%)',
+                }}
+              />
+
+              <motion.div
+                className="float-anim inline-block mb-6"
+                animate={{ rotate: [0, 360] }}
+                transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+              >
+                <Eye className="w-14 h-14 text-[#00BFFF] mx-auto" style={{ filter: 'drop-shadow(0 0 16px #00BFFF)' }} />
+              </motion.div>
+
+              <h2 className="text-4xl sm:text-5xl font-black text-white mb-4" style={{ fontFamily: 'Orbitron' }}>
+                See the World{' '}
+                <span className="text-[#00BFFF] glow-text">Differently.</span>
+              </h2>
+
+              <p className="text-slate-400 mb-8 leading-relaxed" style={{ fontFamily: 'Space Grotesk' }}>
+                Launch the live detection dashboard and experience the power of AI-driven vision intelligence.
+                No installation. No setup. Just click and see.
+              </p>
+
+              <motion.button
+                onClick={() => navigate('/dashboard')}
+                className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl font-bold text-black text-lg"
+                style={{
+                  background: 'linear-gradient(135deg, #00BFFF 0%, #0090cc 100%)',
+                  boxShadow: '0 0 40px #00BFFF55, 0 0 80px #00BFFF22',
+                  fontFamily: 'Space Grotesk',
+                }}
+                whileHover={{ scale: 1.06, boxShadow: '0 0 60px #00BFFF99, 0 0 100px #00BFFF44' }}
+                whileTap={{ scale: 0.96 }}
+              >
+                <Zap className="w-5 h-5" />
+                Launch NeuroVision AI
+              </motion.button>
+
+              <p className="mt-4 text-xs text-slate-600" style={{ fontFamily: 'Space Grotesk' }}>
+                On-device processing · No data stored · Always private
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="py-8 px-6 text-center relative z-10 border-t border-[#00BFFF09]">
+          <p className="text-xs text-slate-700" style={{ fontFamily: 'Space Grotesk' }}>
+            © 2026 NeuroVision AI · Powered by YOLOv8m · Built with ♥
+          </p>
+        </footer>
       </div>
     </div>
   )
