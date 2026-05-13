@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { Zap, Play, Shield, Brain, Mic, Eye, Activity, Bell, Navigation, Cpu } from 'lucide-react'
-import ParticleField from '../animations/particles'
+import NeuralBackground from '../animations/NeuralBackground'
 import AIEye from '../components/AIEye'
 import Navbar from '../components/Navbar'
 import Waveform from '../animations/Waveform'
@@ -74,7 +74,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen relative overflow-hidden" style={{ background: '#020b18' }}>
-      <ParticleField />
+      <NeuralBackground />
 
       {/* Deep neural grid */}
       <div className="neural-grid absolute inset-0 pointer-events-none z-[1]" />
