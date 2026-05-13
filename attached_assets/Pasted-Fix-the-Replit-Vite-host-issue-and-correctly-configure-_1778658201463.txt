@@ -1,0 +1,200 @@
+Fix the Replit Vite host issue and correctly configure the NeuroVision AI project for webcam-based real-time object detection.
+
+====================================================
+CURRENT ISSUE
+=============
+
+The frontend shows:
+
+“Blocked request. This host is not allowed.”
+
+Vite is blocking the Replit domain.
+
+====================================================
+FIX REQUIRED
+============
+
+Update:
+
+* vite.config.js OR vite.config.ts
+
+Configure Vite correctly for Replit.
+
+Use:
+
+```javascript
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    host: '0.0.0.0',
+    port: 5000,
+    allowedHosts: 'all'
+  }
+})
+```
+
+====================================================
+IMPORTANT ARCHITECTURE CHANGE
+=============================
+
+Do NOT use OpenCV webcam access directly from backend.
+
+Replit cloud containers cannot reliably access the local PC webcam.
+
+Instead:
+
+CORRECT ARCHITECTURE:
+
+* browser accesses webcam using navigator.mediaDevices.getUserMedia()
+* frontend captures video frames
+* frontend sends frames to FastAPI backend
+* backend runs YOLOv8 inference
+* backend returns detections
+* frontend renders animated bounding boxes
+
+====================================================
+FRONTEND WEBCAM REQUIREMENTS
+============================
+
+Implement browser webcam using:
+
+```javascript
+navigator.mediaDevices.getUserMedia({
+  video: true
+})
+```
+
+Requirements:
+
+* live webcam preview
+* smooth video rendering
+* responsive camera layout
+
+====================================================
+FRAME PROCESSING PIPELINE
+=========================
+
+Frontend:
+
+1. capture webcam frame
+2. convert frame to base64/image blob
+3. send frame to backend API
+
+Backend:
+
+1. receive frame
+2. decode image
+3. run YOLOv8m inference
+4. return:
+
+   * labels
+   * confidence
+   * bounding boxes
+
+Frontend:
+
+1. render animated boxes
+2. show labels/confidence
+3. update object panel
+
+====================================================
+YOLOv8 REQUIREMENTS
+===================
+
+Use:
+
+* YOLOv8m
+* COCO pretrained weights
+
+Detect:
+
+* person
+* phone
+* laptop
+* bottle
+* keyboard
+* mouse
+* book
+* chair
+* bag
+* cup
+* pen
+
+====================================================
+CONFIDENCE FILTERING
+====================
+
+Use:
+conf=0.55
+
+Reduce:
+
+* unstable detections
+* random labels
+* flickering
+
+====================================================
+UI REQUIREMENTS
+===============
+
+Keep futuristic UI:
+
+* glowing neural visuals
+* animated background waves
+* glassmorphism cards
+* blue/cyan cyberpunk aesthetic
+
+====================================================
+BOUNDING BOX DESIGN
+===================
+
+Bounding boxes must:
+
+* glow cyan
+* animate smoothly
+* have futuristic corners
+* support smooth transitions
+
+====================================================
+VOICE FEEDBACK
+==============
+
+Optional:
+
+* “Phone detected”
+* “Bottle detected”
+
+Prevent:
+
+* repeated announcements
+* spam
+
+====================================================
+PROJECT REQUIREMENTS
+====================
+
+Generate:
+
+1. fixed vite config
+2. browser webcam system
+3. FastAPI frame endpoint
+4. YOLO inference endpoint
+5. frontend-to-backend communication
+6. animated detection rendering
+7. smooth object updates
+8. stable detection filtering
+
+====================================================
+FINAL OBJECTIVE
+===============
+
+The final app should:
+
+* work correctly on Replit
+* access webcam from browser
+* run YOLO detection smoothly
+* render futuristic animated UI
+* feel like a premium AI product

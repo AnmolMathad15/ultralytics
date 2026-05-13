@@ -1,0 +1,376 @@
+Set up and build the complete first working version of “NeuroVision AI” inside Replit.
+
+====================================================
+MAIN OBJECTIVE
+==============
+
+Build a futuristic real-time AI object detection web application using YOLOv8m with a premium cyberpunk-inspired UI.
+
+The application should:
+
+* detect objects from webcam
+* show smooth animated bounding boxes
+* display object labels + confidence
+* support person detection
+* provide optional voice feedback
+* have cinematic futuristic UI animations
+
+IMPORTANT:
+Focus FIRST on:
+
+* stable detection
+* smooth real-time performance
+* clean architecture
+* polished futuristic UI
+
+Do NOT overcomplicate with advanced AI features initially.
+
+====================================================
+TECH STACK
+==========
+
+Frontend:
+
+* React
+* Vite
+* TypeScript
+* TailwindCSS
+* Framer Motion
+* Lucide React
+* Axios
+
+Backend:
+
+* Python
+* FastAPI
+* Uvicorn
+
+AI:
+
+* YOLOv8m
+* Ultralytics
+* OpenCV
+* PyTorch
+
+Voice:
+
+* pyttsx3
+
+====================================================
+PROJECT STRUCTURE
+=================
+
+Create this structure:
+
+backend/
+├── main.py
+├── detector.py
+├── tracker.py
+├── voice.py
+├── requirements.txt
+
+frontend/
+├── src/
+├── components/
+├── pages/
+├── animations/
+├── hooks/
+├── utils/
+
+====================================================
+STEP 1 — BACKEND SETUP
+======================
+
+Install:
+
+* ultralytics
+* opencv-python
+* fastapi
+* uvicorn
+* pyttsx3
+* supervision
+
+====================================================
+STEP 2 — YOLOv8m SETUP
+======================
+
+Use:
+yolov8m.pt
+
+Load model using:
+from ultralytics import YOLO
+
+The application must automatically download weights on first run.
+
+====================================================
+STEP 3 — REAL-TIME WEBCAM DETECTION
+===================================
+
+Build webcam inference system using OpenCV.
+
+Features:
+
+* webcam feed
+* real-time inference
+* animated bounding boxes
+* labels
+* confidence scores
+* FPS counter
+
+====================================================
+STEP 4 — OBJECT DETECTION
+=========================
+
+Detect:
+
+* person
+* phone
+* laptop
+* mouse
+* keyboard
+* bottle
+* cup
+* book
+* pen
+* bag
+* charger
+* wallet
+* keys
+* remote
+* chair
+
+====================================================
+STEP 5 — DETECTION FILTERING
+============================
+
+Improve detection quality using:
+
+* confidence threshold = 0.55
+* NMS filtering
+* stable detection logic
+
+Reduce:
+
+* flickering
+* unstable labels
+* duplicate detections
+
+====================================================
+STEP 6 — OBJECT TRACKING
+========================
+
+Implement:
+
+* stable tracking IDs
+* smooth object persistence
+* smoother box transitions
+
+====================================================
+STEP 7 — FASTAPI SERVER
+=======================
+
+Create API endpoints:
+
+* /detect
+* /status
+* /objects
+
+Backend responsibilities:
+
+* webcam processing
+* YOLO inference
+* detection data
+* tracking
+
+====================================================
+STEP 8 — FRONTEND SETUP
+=======================
+
+Create React + Vite + TypeScript frontend.
+
+Install:
+
+* tailwindcss
+* framer-motion
+* lucide-react
+* axios
+
+====================================================
+STEP 9 — FUTURISTIC UI DESIGN
+=============================
+
+STYLE:
+
+* futuristic AI startup
+* cyberpunk HUD
+* glowing neural visuals
+* premium cinematic design
+
+====================================================
+COLOR PALETTE
+=============
+
+Background:
+#050816
+
+Primary Blue:
+#00BFFF
+
+Cyan:
+#38BDF8
+
+Teal:
+#14B8A6
+
+Glow:
+#60A5FA
+
+Cards:
+rgba(255,255,255,0.06)
+
+Text:
+#E2E8F0
+
+====================================================
+STEP 10 — LANDING PAGE
+======================
+
+Create futuristic landing page with:
+
+* giant glowing AI eye logo
+* rotating neural spinner around logo
+* animated cyan wave background
+* glowing particles
+* holographic effects
+* floating glass cards
+
+Text:
+“NeuroVision AI”
+“Real-Time Smart Object Detection”
+
+Buttons:
+
+* Start Detection
+* Live Demo
+
+====================================================
+STEP 11 — DASHBOARD UI
+======================
+
+Dashboard layout:
+
+LEFT:
+
+* live webcam feed
+
+RIGHT:
+
+* detected object cards
+* confidence levels
+* AI logs
+
+BOTTOM:
+
+* animated waveform
+* AI pulse animation
+
+====================================================
+STEP 12 — GLASSMORPHISM
+=======================
+
+All cards must:
+
+* be transparent
+* have blur effect
+* glowing cyan borders
+* floating hover animations
+* soft shadows
+
+====================================================
+STEP 13 — ANIMATIONS
+====================
+
+Use Framer Motion for:
+
+* floating movement
+* pulse glow
+* holographic transitions
+* neural spinner
+* wave animations
+* smooth page transitions
+
+Add:
+
+* moving neural waves
+* glowing circuit lines
+* animated particles
+* subtle parallax
+
+====================================================
+STEP 14 — VOICE FEEDBACK
+========================
+
+Optional voice assistant using pyttsx3.
+
+Examples:
+
+* “Phone detected”
+* “Laptop detected”
+
+Add:
+
+* cooldown timer
+* prevent repeated spam announcements
+
+====================================================
+STEP 15 — FINAL EXPERIENCE
+==========================
+
+The final app should feel like:
+
+* Jarvis AI system
+* futuristic cyberpunk scanner
+* premium AI startup product
+
+The UI must look:
+
+* cinematic
+* immersive
+* glowing
+* neural-tech inspired
+* modern
+* animated
+
+====================================================
+STEP 16 — GENERATE EVERYTHING
+=============================
+
+Generate:
+
+1. Full backend
+2. Full frontend
+3. YOLO integration
+4. FastAPI server
+5. Webcam pipeline
+6. Tailwind setup
+7. Glassmorphism UI
+8. Framer Motion animations
+9. Responsive design
+10. requirements.txt
+11. package.json
+12. README setup instructions
+13. Reusable components
+14. Smooth animated detection system
+
+====================================================
+PRIORITY ORDER
+==============
+
+1. Stable object detection
+2. Smooth webcam inference
+3. Futuristic UI
+4. Smooth animations
+5. Voice feedback
+6. Extra polish
+
+Build the project professionally with scalable architecture and clean code organization.
