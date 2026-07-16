@@ -1,0 +1,2 @@
+# No ML dependencies — detection runs client-side via onnxruntime-web (WASM).
+# These minimal stubs handle /api/status and /api/voice only.

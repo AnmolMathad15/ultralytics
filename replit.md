@@ -29,34 +29,38 @@ backend/       FastAPI server
 docker/        Dockerfiles for self-hosted / GPU deployments
 ```
 
-## Vercel deployment (frontend)
+## Vercel deployment (full-stack — no separate backend needed)
 
-The frontend deploys to Vercel with zero configuration — `vercel.json` at the project root handles everything.
+The entire app runs on Vercel as a pure static site. Detection runs **in the browser** via `onnxruntime-web` (WebAssembly) — no server-side ML compute required.
 
 ```
 vercel deploy
 ```
 
-**Required Vercel environment variable:**
+`vercel.json` at the project root handles the build and SPA routing automatically. No environment variables are required.
 
-| Variable | Value |
+**What Vercel deploys:**
+
+| File | Role |
 |---|---|
-| `VITE_API_URL` | Root URL of your deployed backend, e.g. `https://my-neurovision-backend.onrender.com` |
+| `frontend/dist/index.html` + assets | React SPA |
+| `frontend/dist/models/yolov8n.onnx` | YOLOv8n model (~12 MB, served as static asset) |
+| `frontend/dist/ort-wasm-simd-threaded.jsep.wasm` | ONNX Runtime WASM binary (~26 MB) |
+| `frontend/dist/ort-wasm-simd-threaded.jsep.mjs` | ONNX Runtime JS glue |
+| `api/status.py`, `api/voice.py` | Minimal serverless stubs (no ML deps) |
 
-Set this in Vercel → Project → Settings → Environment Variables before deploying so the frontend knows where to send API requests.
+**How detection works on Vercel:**
+1. Browser loads the SPA
+2. `onnxruntime-web` fetches the WASM runtime and `yolov8n.onnx` model (once, then cached)
+3. Each webcam frame is preprocessed (letterbox → float32 tensor) entirely in the browser
+4. YOLOv8n inference runs via WebAssembly — no network call, no server needed
+5. Results (bounding boxes, labels, confidence) are drawn on the canvas
 
-SPA routing is handled by the `rewrites` rule in `vercel.json` — all paths correctly serve `index.html`.
+**First load latency**: ~3–5 s to download the 12 MB model + 26 MB WASM. Subsequent loads are instant (browser cache).
 
-## Backend deployment (Render / Railway / Fly.io)
+## How the WASM files get into the build
 
-The backend cannot run on Vercel because PyTorch + YOLOv8 exceed Vercel's 250 MB serverless function limit. Deploy it as a persistent web service on Render, Railway, or Fly.io.
-
-Start command:
-```
-cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
-```
-
-The YOLOv8m model (~50 MB) is downloaded automatically on first startup. Pin it to a persistent disk if your platform supports it so it isn't re-downloaded on every deploy.
+`frontend/scripts/copy-ort-wasm.js` (run by `postinstall`) copies the WASM binaries from `node_modules/onnxruntime-web/dist/` to `frontend/public/`. A custom Vite plugin (`serveOrtPlugin` in `vite.config.ts`) serves the companion `.mjs` glue files in dev mode and copies them to `dist/` at build time. Both are in `.gitignore` — they are regenerated automatically by `npm install`.
 
 ## Notes
 

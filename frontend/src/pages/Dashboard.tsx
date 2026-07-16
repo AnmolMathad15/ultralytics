@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import { Play, Square, Mic, MicOff, ArrowLeft, Activity, Cpu, Camera, Wifi, WifiOff } from 'lucide-react'
+import { Play, Square, Mic, MicOff, ArrowLeft, Activity, Cpu, Camera, Zap, Loader } from 'lucide-react'
 import { useWebcam } from '../hooks/useWebcam'
 import { useDetection } from '../hooks/useDetection'
 import { useVoice } from '../hooks/useVoice'
@@ -14,8 +14,8 @@ import DetectionCanvas from '../components/DetectionCanvas'
 
 const LOG_INIT = [
   'NeuroVision AI initializing...',
-  'YOLOv8m model loaded',
-  'Confidence threshold: 55%',
+  'Loading YOLOv8n model (browser)...',
+  'Confidence threshold: 45%',
   'NMS filtering enabled',
   'Awaiting camera stream...',
 ]
@@ -35,7 +35,7 @@ export default function Dashboard() {
   }, [])
 
   const webcam = useWebcam(videoRef)
-  const { detections, fps, isRunning, isLoading, error, backendOnline, inferenceMs, start, stop } =
+  const { detections, fps, isRunning, isLoading, error, modelReady, inferenceMs, start, stop } =
     useDetection(webcam.captureFrame, webcam.isActive)
   const voice = useVoice(voiceEnabled)
 
@@ -98,7 +98,7 @@ export default function Dashboard() {
     if (v) setVideoDims({ w: v.videoWidth || 640, h: v.videoHeight || 480 })
   }
 
-  const canStart = backendOnline && !isLoading
+  const canStart = modelReady && !isLoading
   const btnRunning = isRunning && webcam.isActive
 
   return (
@@ -136,13 +136,13 @@ export default function Dashboard() {
           </div>
 
           <div className="ml-auto flex items-center gap-4">
-            {/* Backend status */}
+            {/* Model status */}
             <div className="flex items-center gap-1.5">
-              {backendOnline
-                ? <Wifi className="w-3.5 h-3.5 text-green-400" />
-                : <WifiOff className="w-3.5 h-3.5 text-red-400" />}
-              <span className={`text-xs font-mono ${backendOnline ? 'text-green-400' : 'text-red-400'}`}>
-                {backendOnline ? 'Backend Online' : 'Backend Offline'}
+              {modelReady
+                ? <Zap className="w-3.5 h-3.5 text-green-400" />
+                : <Loader className="w-3.5 h-3.5 text-yellow-400 animate-spin" />}
+              <span className={`text-xs font-mono ${modelReady ? 'text-green-400' : 'text-yellow-400'}`}>
+                {modelReady ? 'AI Model Ready' : 'Loading Model…'}
               </span>
             </div>
 
@@ -240,8 +240,8 @@ export default function Dashboard() {
                         <>
                           <NeuralSpinner size={110} />
                           <p className="text-slate-400 text-sm font-mono text-center px-4">
-                            {!backendOnline
-                              ? '⚠ Backend offline — start the Python server'
+                            {!modelReady
+                              ? 'Loading YOLOv8n model in browser…'
                               : webcam.error
                               ? `⚠ ${webcam.error}`
                               : 'Press Start Detection to activate camera'}
@@ -280,7 +280,7 @@ export default function Dashboard() {
               <div className="flex items-center gap-3 mt-3 flex-shrink-0">
                 <motion.button
                   onClick={handleToggle}
-                  disabled={isLoading || !backendOnline}
+                  disabled={isLoading || !modelReady}
                   className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex-1 justify-center ${
                     btnRunning
                       ? 'bg-red-500/20 border border-red-500/50 text-red-400 hover:bg-red-500/30'
@@ -301,7 +301,7 @@ export default function Dashboard() {
                   ) : (
                     <Play className="w-4 h-4" />
                   )}
-                  {isLoading ? 'Initializing…' : btnRunning ? 'Stop Detection' : 'Start Detection'}
+                  {!modelReady ? 'Loading Model…' : isLoading ? 'Initializing…' : btnRunning ? 'Stop Detection' : 'Start Detection'}
                 </motion.button>
               </div>
 
