@@ -1,7 +1,14 @@
 import axios from 'axios'
 
+// In production (Vercel), set VITE_API_URL to your backend root URL,
+// e.g. https://my-neurovision-backend.onrender.com
+// In local dev the Vite proxy forwards /api → localhost:8000 automatically.
+const BASE_URL = import.meta.env.VITE_API_URL
+  ? String(import.meta.env.VITE_API_URL).replace(/\/$/, '')
+  : '/api'
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: BASE_URL,
   timeout: 15000,
 })
 

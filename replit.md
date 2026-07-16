@@ -29,11 +29,40 @@ backend/       FastAPI server
 docker/        Dockerfiles for self-hosted / GPU deployments
 ```
 
+## Vercel deployment (frontend)
+
+The frontend deploys to Vercel with zero configuration — `vercel.json` at the project root handles everything.
+
+```
+vercel deploy
+```
+
+**Required Vercel environment variable:**
+
+| Variable | Value |
+|---|---|
+| `VITE_API_URL` | Root URL of your deployed backend, e.g. `https://my-neurovision-backend.onrender.com` |
+
+Set this in Vercel → Project → Settings → Environment Variables before deploying so the frontend knows where to send API requests.
+
+SPA routing is handled by the `rewrites` rule in `vercel.json` — all paths correctly serve `index.html`.
+
+## Backend deployment (Render / Railway / Fly.io)
+
+The backend cannot run on Vercel because PyTorch + YOLOv8 exceed Vercel's 250 MB serverless function limit. Deploy it as a persistent web service on Render, Railway, or Fly.io.
+
+Start command:
+```
+cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+```
+
+The YOLOv8m model (~50 MB) is downloaded automatically on first startup. Pin it to a persistent disk if your platform supports it so it isn't re-downloaded on every deploy.
+
 ## Notes
 
-- The YOLOv8m model (`yolov8m.pt`, ~50 MB) is downloaded automatically on first backend startup.
-- Voice feedback is disabled by default and requires system audio — it degrades gracefully on Replit.
-- Confidence threshold for detections is 55% (set in `backend/detector.py`).
+- Voice feedback (`pyttsx3`) is disabled by default and degrades gracefully if system audio is unavailable.
+- Confidence threshold for detections: 55% (set in `backend/detector.py`).
+- `frontend/.env.example` documents the `VITE_API_URL` variable for local overrides.
 
 ## User preferences
 
